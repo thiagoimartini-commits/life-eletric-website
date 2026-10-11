@@ -1,0 +1,23 @@
+.section {
+  background: var(--background-one);
+  width: 100%;
+  scroll-margin-top: var(--size-7);
+}
+.section--xs {
+  padding-block: var(--section-space-xs);
+}
+.section--sm {
+  padding-block: var(--section-space-sm);
+}
+.section--md {
+  padding-block: var(--section-space-md);
+}
+.section--lg {
+  padding-block: var(--section-space-lg);
+}
+.section--xl {
+  padding-block: var(--section-space-xl);
+}
+.section--2xl {
+  padding-block: var(--section-space-2xl);
+}

@@ -1,0 +1,13 @@
+.container {
+  width: 100%;
+  margin-inline: auto;
+}
+.container--main {
+  max-width: var(--container-main);
+}
+.container--sm {
+  max-width: var(--container-sm);
+}
+.container--full {
+  max-width: var(--container-full);
+}

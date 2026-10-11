@@ -1,0 +1,6 @@
+.motion {
+  width: 100%;
+}
+.motion h2 {
+  will-change: transform;
+}

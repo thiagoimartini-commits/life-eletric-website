@@ -1,0 +1,66 @@
+.setup {
+  max-width: 42rem;
+  padding: 4rem 2rem;
+  margin: auto;
+  font-family: system-ui;
+  line-height: 1.6;
+}
+.nav__link {
+  text-decoration: none !important;
+  padding-block: 0.5rem !important;
+  border-radius: 0.25rem;
+}
+.nav__link:hover {
+  background: var(--theme-elevation-100);
+}
+
+.nav__link[href$='/posts']::before {
+  content: '';
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.625rem;
+  background: url('/admin-nav-icons/posts.svg') center/contain no-repeat;
+}
+.nav__link[href$='/media']::before {
+  content: '';
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.625rem;
+  background: url('/admin-nav-icons/media.svg') center/contain no-repeat;
+}
+.nav__link[href$='/form-submissions']::before {
+  content: '';
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.625rem;
+  background: url('/admin-nav-icons/form-submissions.svg') center/contain
+    no-repeat;
+}
+.nav__link[href$='/notification-recipients']::before {
+  content: '';
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.625rem;
+  background: url('/admin-nav-icons/notification-recipients.svg') center/contain
+    no-repeat;
+}
+.nav__link[href$='/site-settings']::before {
+  content: '';
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.625rem;
+  background: url('/admin-nav-icons/site-settings.svg') center/contain no-repeat;
+}
+.nav__link[href$='/users']::before {
+  content: '';
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.625rem;
+  background: url('/admin-nav-icons/users.svg') center/contain no-repeat;
+}

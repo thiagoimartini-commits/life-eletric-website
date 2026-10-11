@@ -1,0 +1,30 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-0-5);
+}
+.field__label {
+  font-family: var(--font-family-text-sm);
+  font-size: var(--font-size-text-sm);
+  font-weight: var(--font-weight-text-sm);
+  line-height: var(--font-height-text-sm);
+  letter-spacing: var(--font-spacing-text-sm);
+  color: var(--form-text);
+}
+.field__input {
+  font-family: var(--font-family-text-sm);
+  font-size: var(--font-size-text-sm);
+  font-weight: var(--font-weight-text-sm);
+  line-height: var(--font-height-text-sm);
+  letter-spacing: var(--font-spacing-text-sm);
+  color: var(--form-text);
+  width: 100%;
+  padding: var(--size-1);
+  border: var(--border-regular) solid var(--form-border);
+  border-radius: var(--radius-md);
+  background: var(--form-background);
+}
+.field__input:focus-visible {
+  outline: var(--border-hover) solid var(--heading-accent);
+  outline-offset: var(--size-0-125);
+}

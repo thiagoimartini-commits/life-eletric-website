@@ -1,0 +1,33 @@
+.welcome {
+  margin-bottom: 2.5rem;
+}
+.welcome > h2 {
+  font-size: 2.5rem;
+}
+.welcome > p {
+  color: var(--theme-elevation-600);
+}
+.welcome__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.welcome__card {
+  display: block;
+  padding: 1.5rem;
+  border: 1px solid var(--theme-elevation-200);
+  border-radius: 0.75rem;
+  text-decoration: none;
+  background: var(--theme-elevation-50);
+}
+.welcome__card svg {
+  color: #a88000;
+}
+.welcome__card h3 {
+  margin-top: 1rem;
+}
+.welcome__card p {
+  color: var(--theme-elevation-600);
+  line-height: 1.5;
+}

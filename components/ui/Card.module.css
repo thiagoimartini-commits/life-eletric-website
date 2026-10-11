@@ -1,0 +1,6 @@
+.card {
+  background: var(--card-background);
+  border: var(--border-regular) solid var(--card-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}

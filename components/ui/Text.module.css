@@ -1,0 +1,24 @@
+.text--sm {
+  font-family: var(--font-family-text-sm);
+  font-size: var(--font-size-text-sm);
+  font-weight: var(--font-weight-text-sm);
+  line-height: var(--font-height-text-sm);
+  letter-spacing: var(--font-spacing-text-sm);
+  color: var(--paragraph);
+}
+.text--md {
+  font-family: var(--font-family-text-md);
+  font-size: var(--font-size-text-md);
+  font-weight: var(--font-weight-text-md);
+  line-height: var(--font-height-text-md);
+  letter-spacing: var(--font-spacing-text-md);
+  color: var(--paragraph);
+}
+.text--lg {
+  font-family: var(--font-family-text-lg);
+  font-size: var(--font-size-text-lg);
+  font-weight: var(--font-weight-text-lg);
+  line-height: var(--font-height-text-lg);
+  letter-spacing: var(--font-spacing-text-lg);
+  color: var(--paragraph);
+}
