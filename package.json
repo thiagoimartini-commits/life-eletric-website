@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
-    "build": "next build",
+    "build": "npm run migrate && next build",
+    "migrate": "sh scripts/migrate.sh",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "generate:types": "payload generate:types",

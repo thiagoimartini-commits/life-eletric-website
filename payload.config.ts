@@ -35,6 +35,10 @@ export default buildConfig({
   editor: lexicalEditor(),
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || '' },
+    // Local dev shares the production Neon database, so schema changes go
+    // through migrations only: `npx payload migrate:create` + `npx payload migrate`.
+    push: false,
+    migrationDir: path.resolve(dirname, 'payload/migrations'),
   }),
   sharp,
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
