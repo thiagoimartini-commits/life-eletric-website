@@ -7,6 +7,7 @@ import { Heading } from '@/components/ui/Heading'
 import { Text } from '@/components/ui/Text'
 import { Icon } from '@/components/ui/Icon'
 import { useGSAP } from '@/hooks/useGSAP'
+import { EASE } from '@/lib/gsap'
 import s from './Steps.module.css'
 const steps = [
   [
@@ -33,26 +34,47 @@ const steps = [
 export function Steps() {
   const [active, setActive] = useState(0)
   const card = useRef<HTMLDivElement>(null)
+  const box = useRef<HTMLDivElement>(null)
+  const first = useRef(true)
+  // Each step change: the text opens, the photo breathes, the card swaps in.
   useGSAP(
     useCallback(
       ({ gsap }) => {
-        gsap.from(card.current, {
-          y: 16,
-          opacity: 0,
-          duration: 0.5,
-          ease: 'power3.out',
-        })
+        if (first.current) {
+          first.current = false
+          return
+        }
+        const q = gsap.utils.selector(box)
+        gsap
+          .timeline({ defaults: { ease: EASE.expo } })
+          .from(q('li[data-active="true"] p'), {
+            height: 0,
+            autoAlpha: 0,
+            y: 12,
+            duration: 0.8,
+            clearProps: 'height',
+          })
+          .fromTo(q('img'), { scale: 1.08 }, { scale: 1, duration: 1.4 }, 0)
+          .from(
+            card.current,
+            { y: 30, autoAlpha: 0, scale: 0.94, duration: 0.8 },
+            0.1,
+          )
+          .from(
+            q('[data-step-icon]'),
+            { rotate: -90, scale: 0.4, duration: 0.9 },
+            0.2,
+          )
       },
-      // re-run the card entrance whenever the step changes
       [active],
     ),
-    card,
+    box,
   )
   const [title, icon] = steps[active]
   return (
     <Section spacing="xs">
       <Container>
-        <div className={s.steps_home_layout} data-theme="dark">
+        <div ref={box} className={s.steps_home_layout} data-theme="dark">
           <div className={s.steps_home_content}>
             <Heading size="h3">
               Como ter a sua Life
@@ -83,7 +105,7 @@ export function Steps() {
               sizes="(max-width: 48rem) 100vw, 50vw"
             />
             <div ref={card} className={s.steps_home_card} data-theme="light">
-              <span className={s.steps_home_card_icon}>
+              <span className={s.steps_home_card_icon} data-step-icon>
                 <Icon name={icon} />
               </span>
               <div>

@@ -62,6 +62,7 @@ export function Highlights() {
               key={icon}
               className={s.highlights_home_item}
               data-reveal-item
+              data-hover
             >
               <span className={s.highlights_home_icon}>
                 <Icon name={icon} />
@@ -84,8 +85,8 @@ export function Universe() {
         <div className={s.universe_home_content}>
           <Text size="sm">VIVA A LIFE · 27°35′S · 48°32′W</Text>
           <Heading as="h2" size="h4" className={s.universe_home_quote}>
-            “A gente nasceu em Floripa. Entre a cidade e o mar, descobriu que
-            se mover pode ser a melhor parte do dia.”
+            “A gente nasceu em Floripa. Entre a cidade e o mar, descobriu que se
+            mover pode ser a melhor parte do dia.”
           </Heading>
           <div className={s.universe_home_signature}>
             <Text size="lg">Life Eletric</Text>
@@ -111,7 +112,7 @@ export function Universe() {
               ['Samsung', 'baterias de lítio nas e-bikes'],
             ].map(([title, label]) => (
               <div key={title}>
-                <Heading as="h3" size="h5">
+                <Heading as="h3" size="h5" data-count>
                   {title}
                 </Heading>
                 <Text size="sm">{label}</Text>
@@ -119,7 +120,7 @@ export function Universe() {
             ))}
           </div>
         </div>
-        <div className={s.universe_home_photo} data-reveal>
+        <div className={s.universe_home_photo}>
           <Image
             src="/images/lifestyle.webp"
             alt="E-bike INOW preta estacionada em frente à Life Eletric"
@@ -135,7 +136,11 @@ export function Statement() {
   return (
     <Section spacing="lg">
       <Container>
-        <Heading size="h1" className={s.statement_home_heading}>
+        <Heading
+          size="h1"
+          className={s.statement_home_heading}
+          data-scrub-words
+        >
           Mobilidade elétrica
           <br />
           <span>com gente de verdade.</span>
@@ -161,7 +166,7 @@ export function Visit() {
           </Heading>
         </div>
         <div className={s.visit_home_media} data-reveal>
-          <div className={s.visit_home_photo}>
+          <div className={s.visit_home_photo} data-reveal-item>
             <Image
               src="/images/store.webp"
               alt="Equipe Life Eletric e bicicleta INOW na loja"
@@ -169,7 +174,12 @@ export function Visit() {
               sizes="(max-width: 48rem) 100vw, 33vw"
             />
           </div>
-          <div className={s.visit_home_card} data-theme="light">
+          <div
+            className={s.visit_home_card}
+            data-theme="light"
+            data-reveal-item
+            data-hover
+          >
             <div className={s.visit_home_card_row}>
               <Text size="sm">Rua Nirberto Haase, 60</Text>
               <span className={s.visit_home_tag}>Loja</span>
@@ -197,9 +207,9 @@ export function Visit() {
         </div>
         <div className={s.visit_home_aside}>
           <Text>
-            Veja os detalhes, compare os modelos e encontre a sua elétrica com
-            a nossa equipe. Combine pelo WhatsApp para confirmar horários,
-            cores e modelos disponíveis.
+            Veja os detalhes, compare os modelos e encontre a sua elétrica com a
+            nossa equipe. Combine pelo WhatsApp para confirmar horários, cores e
+            modelos disponíveis.
           </Text>
           <a
             href={maps}
@@ -284,7 +294,11 @@ export function Social() {
     ['chat', 'WhatsApp', whatsapp()],
     ['location', 'Como chegar', maps],
     ['bolt', 'Modelos', '/#modelos'],
-    ['tools', 'Pós-venda', whatsapp('Olá! Preciso de suporte com a minha elétrica.')],
+    [
+      'tools',
+      'Pós-venda',
+      whatsapp('Olá! Preciso de suporte com a minha elétrica.'),
+    ],
     ['plus', 'Dúvidas', '/#duvidas'],
   ]
   return (
@@ -296,7 +310,9 @@ export function Social() {
               A vida acontece lá fora.
               <br />A Life está por perto.
             </Heading>
-            <Text>Novidades e caminhos em duas rodas: @lifeeletric.floripa</Text>
+            <Text>
+              Novidades e caminhos em duas rodas: @lifeeletric.floripa
+            </Text>
           </div>
           <div className={s.social_home_tiles} data-reveal>
             {tiles.map(([icon, label, href]) => {
@@ -307,6 +323,7 @@ export function Social() {
                   href={href}
                   className={s.social_home_tile}
                   data-reveal-item
+                  data-hover
                   {...(external && {
                     target: '_blank',
                     rel: 'noopener noreferrer',

@@ -13,9 +13,18 @@ section.hero_home_wrap {
   /* aligns copy with the nav, which sits on --container-main */
   padding-inline: calc((var(--container-full) - var(--container-main)) / 2);
 }
+.hero_home_media {
+  position: absolute;
+  inset: var(--size-0);
+  will-change: transform;
+}
 .hero_home_image {
   object-fit: cover;
   object-position: 60% center;
+}
+/* Hidden until the intro timeline reveals it (class set by the boot script). */
+:global(html.motion) [data-hero-reveal] {
+  visibility: hidden;
 }
 .hero_home_shade {
   position: absolute;
@@ -72,7 +81,7 @@ section.hero_home_wrap {
 .hero_home_heading {
   color: var(--heading-main);
 }
-.hero_home_paragraph {
+.hero_home_content .hero_home_paragraph {
   margin-top: var(--size-1-5);
   max-width: var(--column-width-5);
   color: var(--heading-main);
@@ -107,7 +116,7 @@ section.hero_home_wrap {
   }
   .hero_home_content,
   .hero_home_news,
-  .hero_home_paragraph {
+  .hero_home_content .hero_home_paragraph {
     max-width: none;
   }
 }

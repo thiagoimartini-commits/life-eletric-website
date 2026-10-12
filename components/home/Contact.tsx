@@ -1,5 +1,5 @@
 'use client'
-import { useActionState } from 'react'
+import { useActionState, useCallback, useRef } from 'react'
 import { submitContact } from '@/app/actions/submitContact'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
@@ -9,19 +9,41 @@ import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Icon } from '@/components/ui/Icon'
 import { whatsapp } from '@/lib/catalog'
+import { useGSAP } from '@/hooks/useGSAP'
+import { EASE } from '@/lib/gsap'
 import s from './Contact.module.css'
 export function Contact() {
   const [state, action, pending] = useActionState(submitContact, {
     success: false,
     message: '',
   })
+  const form = useRef<HTMLFormElement>(null)
+  // Each answer from the server slides in; success also pulses the button.
+  useGSAP(
+    useCallback(
+      ({ gsap }) => {
+        if (!state.message) return
+        gsap.fromTo(
+          form.current!.querySelector('[role="status"]'),
+          { y: 12, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.7, ease: EASE.expo },
+        )
+        if (state.success)
+          gsap.fromTo(
+            form.current!.querySelector('button[type="submit"]'),
+            { scale: 0.92 },
+            { scale: 1, duration: 0.9, ease: 'elastic.out(1, 0.4)' },
+          )
+      },
+      [state],
+    ),
+    form,
+  )
   return (
     <Section id="contato" spacing="lg">
       <Container className={s.contact__grid}>
         <div className={s.contact__content}>
-          <Heading size="h2">
-            Vamos colocar a sua vida em movimento?
-          </Heading>
+          <Heading size="h2">Vamos colocar a sua vida em movimento?</Heading>
           <Text size="lg">
             Conte o que você procura. A gente te ajuda a encontrar a elétrica
             certa, sem pressa e sem compromisso.
@@ -45,7 +67,7 @@ export function Contact() {
             Comece uma conversa.
           </Heading>
           <Text size="sm">Deixe seu contato para a equipe da Life.</Text>
-          <form action={action} className={s.contact__form}>
+          <form ref={form} action={action} className={s.contact__form}>
             <Input
               id="name"
               name="name"

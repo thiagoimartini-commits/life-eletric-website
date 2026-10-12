@@ -1,0 +1,8 @@
+.curtain {
+  position: fixed;
+  inset: var(--size-0);
+  z-index: var(--z-toast);
+  background: var(--btn-primary-background);
+  visibility: hidden;
+  pointer-events: none;
+}

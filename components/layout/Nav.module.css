@@ -50,6 +50,13 @@
 .nav_toggle {
   display: none;
 }
+.nav_mobile_wrap {
+  overflow: hidden;
+}
+/* Hidden until the nav intro runs (class set by the boot script). */
+:global(html.motion) .nav_wrap [data-nav-item] {
+  visibility: hidden;
+}
 .nav_mobile {
   margin-bottom: var(--size-1);
   padding: var(--size-1-5);
