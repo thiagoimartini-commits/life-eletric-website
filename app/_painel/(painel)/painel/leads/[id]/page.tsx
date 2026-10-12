@@ -1,9 +1,5 @@
 import { notFound } from 'next/navigation'
-import {
-  EnvelopeSimple,
-  WhatsappLogo,
-  ArrowLeft,
-} from '@phosphor-icons/react/dist/ssr'
+import { WhatsappLogo, ArrowLeft } from '@phosphor-icons/react/dist/ssr'
 import { requireUser } from '@/lib/painel/auth'
 import {
   formatDateTime,
@@ -49,12 +45,7 @@ export default async function Lead({
     where: {
       and: [
         { id: { not_equals: lead.id } },
-        {
-          or: [
-            { email: { equals: lead.email } },
-            { phone: { equals: lead.phone } },
-          ],
-        },
+        { phone: { equals: lead.phone } },
       ],
     },
     sort: '-createdAt',
@@ -62,12 +53,6 @@ export default async function Lead({
     depth: 0,
   })
   const info: [string, React.ReactNode][] = [
-    [
-      'E-mail',
-      <a key="e" href={`mailto:${lead.email}`}>
-        {lead.email}
-      </a>,
-    ],
     ['WhatsApp', formatPhone(lead.phone)],
     ['Interesse', lead.interest || '—'],
     ['Origem', sourceLabel(lead.source)],
@@ -95,9 +80,6 @@ export default async function Lead({
               size="sm"
             >
               <WhatsappLogo /> Abrir WhatsApp
-            </Button>
-            <Button href={`mailto:${lead.email}`} variant="secondary" size="sm">
-              <EnvelopeSimple /> Enviar e-mail
             </Button>
           </>
         }

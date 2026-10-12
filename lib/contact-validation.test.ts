@@ -5,7 +5,6 @@ function valid() {
   const f = new FormData()
   Object.entries({
     name: 'Cliente Teste',
-    email: 'teste@example.com',
     phone: '(48) 98888-7777',
     interest: 'V40 PRO',
     consent: 'on',
@@ -26,7 +25,6 @@ test('rejects missing consent', () => {
 test('rejects malformed contact details', () => {
   for (const [key, value] of [
     ['name', 'A'],
-    ['email', 'invalid'],
     ['phone', '123'],
     ['interest', 'x'.repeat(501)],
   ]) {

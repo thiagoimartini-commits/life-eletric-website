@@ -25,7 +25,6 @@ export const FormSubmissions: CollectionConfig = {
   access: { read: admin, create: admin, update: admin, delete: () => false },
   fields: [
     { name: 'name', label: 'Nome', type: 'text', required: true },
-    { name: 'email', type: 'email', required: true },
     { name: 'phone', label: 'WhatsApp', type: 'text', required: true },
     { name: 'interest', label: 'Interesse', type: 'textarea' },
     {

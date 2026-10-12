@@ -35,14 +35,6 @@ export default function NewLead() {
             required
           />
           <Input
-            id="email"
-            name="email"
-            type="email"
-            label="E-mail"
-            required
-            maxLength={150}
-          />
-          <Input
             id="interest"
             name="interest"
             label="Interesse"

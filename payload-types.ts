@@ -132,7 +132,6 @@ export interface UserAuthOperations {
 export interface FormSubmission {
   id: number;
   name: string;
-  email: string;
   phone: string;
   interest?: string | null;
   consent: boolean;
@@ -272,7 +271,6 @@ export interface PayloadMigration {
  */
 export interface FormSubmissionsSelect<T extends boolean = true> {
   name?: T;
-  email?: T;
   phone?: T;
   interest?: T;
   consent?: T;

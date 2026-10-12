@@ -90,16 +90,6 @@ export function Contact() {
               maxLength={20}
             />
             <Input
-              id="email"
-              name="email"
-              label="E-mail"
-              autoComplete="email"
-              type="email"
-              placeholder="voce@email.com"
-              required
-              maxLength={150}
-            />
-            <Input
               id="interest"
               name="interest"
               label="Qual modelo chamou sua atenção?"

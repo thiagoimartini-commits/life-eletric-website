@@ -196,13 +196,13 @@ export async function getModels(
     .filter((i) => i.n)
     .sort((a, b) => b.n - a.n)
 }
-/** How many times each e-mail has contacted us — repeat customers. */
-export async function getContactCounts(payload: Payload, emails: string[]) {
-  if (!emails.length) return {} as Record<string, number>
+/** How many times each phone has contacted us — repeat customers. */
+export async function getContactCounts(payload: Payload, phones: string[]) {
+  if (!phones.length) return {} as Record<string, number>
   const rows = await q(
     payload,
-    `select lower(email) label, count(*) n from form_submissions where lower(email) = any($1) group by 1`,
-    [emails.map((e) => e.toLowerCase())],
+    `select phone label, count(*) n from form_submissions where phone = any($1) group by 1`,
+    [phones],
   )
   return Object.fromEntries(rows.map((r) => [String(r.label), n(r.n)]))
 }

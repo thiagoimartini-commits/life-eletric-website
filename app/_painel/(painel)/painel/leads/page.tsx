@@ -50,7 +50,7 @@ export default async function Leads({
   ])
   const counts = await getContactCounts(
     payload,
-    res.docs.map((d) => d.email),
+    res.docs.map((d) => d.phone),
   )
   const filtered = Boolean(f.q || f.status || f.source || f.model || f.p)
   return (
@@ -153,7 +153,7 @@ export default async function Leads({
               </thead>
               <tbody>
                 {res.docs.map((d) => {
-                  const times = counts[d.email.toLowerCase()] ?? 1
+                  const times = counts[d.phone] ?? 1
                   return (
                     <tr key={d.id}>
                       <td>
@@ -164,7 +164,7 @@ export default async function Leads({
                           {d.name}
                         </a>
                         <span className={s.table__meta}>
-                          {formatPhone(d.phone)} · {d.email}
+                          {formatPhone(d.phone)}
                         </span>
                         {times > 1 && (
                           <Badge tone="info">{times} contatos</Badge>

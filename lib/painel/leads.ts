@@ -17,7 +17,6 @@ export function leadWhere(f: LeadFilters): Where {
     and.push({
       or: [
         { name: { like: q } },
-        { email: { like: q } },
         ...(digits.length >= 3 ? [{ phone: { like: digits } }] : []),
       ],
     })

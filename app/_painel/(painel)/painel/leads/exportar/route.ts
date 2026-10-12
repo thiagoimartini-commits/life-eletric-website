@@ -21,7 +21,6 @@ export async function GET(req: Request) {
     [
       'Recebido em',
       'Nome',
-      'E-mail',
       'WhatsApp',
       'Interesse',
       'Origem',
@@ -31,7 +30,6 @@ export async function GET(req: Request) {
     ...docs.map((d) => [
       new Date(d.createdAt).toLocaleString('pt-BR', { timeZone: TZ }),
       d.name,
-      d.email,
       d.phone,
       d.interest,
       sourceLabel(d.source),

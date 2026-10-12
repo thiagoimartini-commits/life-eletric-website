@@ -17,9 +17,9 @@ export default function Privacy() {
             faz parte do cuidado.
           </Heading>
           <Text>
-            Ao enviar o formulário, você compartilha nome, e-mail, WhatsApp e,
-            se preencher, seu interesse. A Life Eletric usa essas informações
-            para responder à solicitação e acompanhar o atendimento.
+            Ao enviar o formulário, você compartilha nome, WhatsApp e, se
+            preencher, seu interesse. A Life Eletric usa essas informações para
+            responder à solicitação e acompanhar o atendimento.
           </Text>
           <Heading size="h5">Como os dados são tratados</Heading>
           <Text>
