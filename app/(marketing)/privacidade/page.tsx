@@ -24,22 +24,23 @@ export default function Privacy() {
           <Heading size="h5">Como os dados são tratados</Heading>
           <Text>
             Os contatos são armazenados no banco de dados do site, com acesso
-            restrito à equipe autorizada. Notificações de novos contatos podem
-            ser enviadas por e-mail aos responsáveis pelo atendimento. O envio
-            do formulário depende do seu consentimento.
+            restrito à equipe autorizada. O envio do formulário depende do seu
+            consentimento.
           </Text>
           <Heading size="h5">Serviços utilizados</Heading>
           <Text>
-            A estrutura do site utiliza Vercel para hospedagem e mídia, Neon
-            para o banco de dados e Brevo para as notificações. Ao abrir
-            WhatsApp, Instagram ou Google Maps, você passa a utilizar um serviço
-            externo, com suas próprias políticas de privacidade.
+            A estrutura do site utiliza Vercel para hospedagem e Neon para o
+            banco de dados. Ao abrir WhatsApp, Instagram ou Google Maps, você
+            passa a utilizar um serviço externo, com suas próprias políticas de
+            privacidade.
           </Text>
           <Heading size="h5">Cookies e navegação</Heading>
           <Text>
-            Esta versão do site não instala ferramentas de publicidade ou
-            análise de comportamento. O painel administrativo usa cookies
-            necessários para autenticar seus usuários.
+            O site não usa cookies de publicidade nem ferramentas de terceiros
+            para analisar a navegação. Para saber quantas pessoas nos visitam,
+            ele registra de forma anônima a página acessada, o site de origem e
+            o tipo de aparelho. O endereço IP não é armazenado: ele gera apenas
+            um código diário que não identifica você.
           </Text>
           <Heading size="h5">Fale com a Life</Heading>
           <Text>

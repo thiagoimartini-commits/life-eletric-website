@@ -1,0 +1,28 @@
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-1);
+}
+.skeleton__title,
+.skeleton__kpi,
+.skeleton__panel {
+  display: block;
+  border-radius: var(--radius-xl);
+  background: var(--background-two);
+}
+.skeleton__title {
+  inline-size: var(--size-16);
+  block-size: var(--size-2-5);
+  margin-bottom: var(--size-0-5);
+}
+.skeleton__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--size-12), 1fr));
+  gap: var(--size-1);
+}
+.skeleton__kpi {
+  block-size: var(--size-8);
+}
+.skeleton__panel {
+  block-size: var(--size-16);
+}

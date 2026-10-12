@@ -17,11 +17,9 @@ Copie `.env.example` para `.env.local` e configure as variáveis no ambiente:
 
 - `DATABASE_URL`: conexão PostgreSQL do Neon.
 - `PAYLOAD_SECRET`: segredo aleatório exclusivo, com pelo menos 32 caracteres.
-- `BLOB_READ_WRITE_TOKEN`: token Vercel Blob. Uploads sem token ficam bloqueados e nunca caem em armazenamento local.
-- `BREVO_API_KEY`, `BREVO_SENDER_NAME`, `BREVO_SENDER_EMAIL`: remetente verificado no Brevo.
 - `NEXT_PUBLIC_SITE_URL`: URL canônica da publicação.
 
-Acesse `/admin` para criar o primeiro administrador após conectar o banco. Cadastre destinatários ativos em **Notificações**. O formulário valida no servidor, salva o lead como `new` e dispara o hook de envio. `notificationSent` só é marcado após resposta positiva do Brevo. Falhas de e-mail preservam o contato no CRM para atendimento manual.
+Acesse `/acesso` para entrar no painel (`/painel`); sem nenhum usuário, a mesma página cria o primeiro administrador. O painel reúne dashboard, analytics próprio (sem cookies), clientes e leads, dados da empresa e usuários. O formulário do site valida no servidor e salva o lead como `new`, com a origem da visita. Não há envio de e-mail.
 
 Aplique as migrações do Payload em produção. Para a primeira configuração com Neon de desenvolvimento, Payload sincroniza o schema automaticamente. Gere a migração inicial contra o banco configurado com `npx payload migrate:create`, revise e versione os arquivos; execute `npx payload migrate` antes da publicação. Nunca use o banco de produção como banco de desenvolvimento.
 

@@ -27,7 +27,6 @@ export const SiteSettings: GlobalConfig = {
       type: 'textarea',
       defaultValue: 'Rua Nirberto Haase, 60 — Santa Mônica, Florianópolis, SC',
     },
-    { name: 'logo', type: 'upload', relationTo: 'media' },
     {
       name: 'social',
       type: 'group',

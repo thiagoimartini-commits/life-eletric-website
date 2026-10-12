@@ -1,0 +1,92 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-0-5);
+  min-width: var(--size-0);
+}
+.chart__plot {
+  position: relative;
+}
+.chart__svg {
+  display: block;
+  width: 100%;
+  height: var(--size-12);
+  overflow: visible;
+}
+.chart__max {
+  position: absolute;
+  inset-block-start: calc(var(--size-1) * -1);
+  inset-inline-end: var(--size-0);
+  font-family: var(--font-family-text-sm);
+  font-size: var(--font-size-text-sm);
+  font-weight: var(--font-weight-text-sm);
+  line-height: var(--font-height-text-sm);
+  letter-spacing: var(--font-spacing-text-sm);
+  color: var(--paragraph);
+}
+.chart__grid {
+  stroke: var(--border);
+  stroke-dasharray: var(--size-0-25) var(--size-0-375);
+  vector-effect: non-scaling-stroke;
+}
+.chart__area {
+  fill: color-mix(in srgb, var(--heading-accent) 16%, transparent);
+}
+.chart__line,
+.chart__line2 {
+  fill: none;
+  stroke: var(--heading-accent);
+  stroke-width: var(--border-hover);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.chart__line {
+  stroke-width: calc(var(--border-hover) * 2);
+}
+.chart__line2 {
+  stroke: var(--paragraph);
+  stroke-dasharray: var(--size-0-375) var(--size-0-375);
+}
+.chart__hit {
+  fill: transparent;
+}
+.chart__hit:hover {
+  fill: color-mix(in srgb, var(--heading-main) 6%, transparent);
+}
+.chart__bar {
+  fill: var(--heading-accent);
+}
+.chart__bar:hover {
+  fill: var(--heading-main);
+}
+.chart__axis,
+.chart__legend {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--size-0-5);
+  font-family: var(--font-family-text-sm);
+  font-size: var(--font-size-text-sm);
+  font-weight: var(--font-weight-text-sm);
+  line-height: var(--font-height-text-sm);
+  letter-spacing: var(--font-spacing-text-sm);
+  color: var(--paragraph);
+}
+.chart__legend {
+  justify-content: flex-start;
+  gap: var(--size-1);
+}
+.chart__key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-0-375);
+}
+.chart__key::before {
+  content: '';
+  inline-size: var(--size-0-75);
+  block-size: var(--size-0-25);
+  border-radius: var(--radius-full);
+  background: var(--heading-accent);
+}
+.chart__key--muted::before {
+  background: var(--paragraph);
+}

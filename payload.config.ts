@@ -2,51 +2,42 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildConfig } from 'payload'
 import { postgresAdapter } from '@payloadcms/db-postgres'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
-import sharp from 'sharp'
-import {
-  Users,
-  Media,
-  Posts,
-  FormSubmissions,
-  NotificationRecipients,
-} from './payload/collections/index'
+import { Users, FormSubmissions, PageViews } from './payload/collections/index'
 import { SiteSettings } from './payload/globals/SiteSettings'
 const dirname = path.dirname(fileURLToPath(import.meta.url))
+// The admin panel is switched off (see app/_painel/README.md). Payload only
+// runs server-side: the contact form saves leads through its Local API.
 export default buildConfig({
   admin: {
     user: 'users',
-    importMap: { baseDir: dirname },
-    meta: { titleSuffix: ' — Life Eletric' },
-    components: {
-      beforeDashboard: [
-        '@/payload/components/WelcomeDashboard#WelcomeDashboard',
-      ],
-      beforeNavLinks: [
-        '@/payload/components/DashboardNavLink#DashboardNavLink',
-      ],
+    // Admin UI is archived under app/_painel (not routed); keep the importMap
+    // there so `payload generate:importmap` still updates the right file.
+    importMap: {
+      baseDir: dirname,
+      importMapFile: path.resolve(
+        dirname,
+        'app/_painel/(payload)/admin/importMap.js',
+      ),
     },
-    dashboard: { widgets: [], defaultLayout: [] },
+    meta: { titleSuffix: ' — Life Eletric' },
   },
-  collections: [Posts, Media, FormSubmissions, NotificationRecipients, Users],
+  collections: [FormSubmissions, PageViews, Users],
   globals: [SiteSettings],
   secret: process.env.PAYLOAD_SECRET || '',
-  editor: lexicalEditor(),
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URL || '' },
+    pool: {
+      connectionString: process.env.DATABASE_URL || '',
+      // Short idle life + keepalive so the pool doesn't hand out connections
+      // Neon already dropped (suspected cause of the ~60s hangs and
+      // "Connection terminated unexpectedly" after idle periods).
+      idleTimeoutMillis: 10_000,
+      connectionTimeoutMillis: 10_000,
+      keepAlive: true,
+    },
     // Local dev shares the production Neon database, so schema changes go
     // through migrations only: `npx payload migrate:create` + `npx payload migrate`.
     push: false,
     migrationDir: path.resolve(dirname, 'payload/migrations'),
   }),
-  sharp,
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
-  plugins: [
-    vercelBlobStorage({
-      enabled: !!process.env.BLOB_READ_WRITE_TOKEN,
-      collections: { media: true },
-      token: process.env.BLOB_READ_WRITE_TOKEN || '',
-    }),
-  ],
 })

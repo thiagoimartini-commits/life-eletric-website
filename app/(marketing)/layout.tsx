@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import '@/styles/globals.css'
 import { Nav } from '@/components/layout/Nav'
 import { Footer } from '@/components/layout/Footer'
+import { Tracker } from '@/components/layout/Tracker'
 import s from './layout.module.css'
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -32,6 +33,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Nav />
         {children}
         <Footer />
+        <Tracker />
       </body>
     </html>
   )

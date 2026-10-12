@@ -1,0 +1,98 @@
+/* Shared by Dados da empresa and Usuários. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--size-1);
+  align-items: start;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--size-1);
+}
+.form > div,
+.form > label,
+.form > fieldset {
+  align-self: stretch;
+}
+.fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--size-1);
+  padding: var(--size-0);
+  border: none;
+}
+.legend {
+  grid-column: 1 / -1;
+  margin-bottom: var(--size-0-25);
+  font-family: var(--font-family-h6);
+  font-size: var(--font-size-h6);
+  font-weight: var(--font-weight-h6);
+  line-height: var(--font-height-h6);
+  letter-spacing: var(--font-spacing-h6);
+  color: var(--heading-main);
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+.list__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-0-75);
+  padding-block: var(--size-0-75);
+  border-bottom: var(--border-regular) solid var(--border);
+}
+.list__item:last-child {
+  border-bottom: none;
+}
+.list__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: var(--size-10);
+}
+.list__name {
+  font-family: var(--font-family-text-md);
+  font-size: var(--font-size-text-md);
+  font-weight: var(--weight-semibold);
+  line-height: var(--font-height-text-md);
+  letter-spacing: var(--font-spacing-text-md);
+  color: var(--heading-main);
+}
+.list__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-0-5);
+}
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--size-0-5);
+}
+.inline > div {
+  flex: 1;
+  min-width: var(--size-10);
+}
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-0-75);
+}
+.status__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-0-75);
+}
+@media (max-width: 64rem) {
+  .grid,
+  .fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

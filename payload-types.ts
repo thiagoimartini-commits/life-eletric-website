@@ -67,10 +67,8 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    posts: Post;
-    media: Media;
     'form-submissions': FormSubmission;
-    'notification-recipients': NotificationRecipient;
+    'page-views': PageView;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -79,10 +77,8 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    posts: PostsSelect<false> | PostsSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
-    'notification-recipients': NotificationRecipientsSelect<false> | NotificationRecipientsSelect<true>;
+    'page-views': PageViewsSelect<false> | PageViewsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -128,82 +124,6 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Escreva e publique artigos sobre mobilidade elétrica.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "posts".
- */
-export interface Post {
-  id: number;
-  title: string;
-  slug: string;
-  excerpt?: string | null;
-  cover?: (number | null) | Media;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  status?: ('draft' | 'published' | 'archived') | null;
-  seo?: {
-    title?: string | null;
-    description?: string | null;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * Imagens armazenadas no Vercel Blob.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-  sizes?: {
-    card?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    hero?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
-}
-/**
  * Acompanhe cada conversa, do primeiro contato à venda.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -218,21 +138,24 @@ export interface FormSubmission {
   consent: boolean;
   status?: ('new' | 'reviewing' | 'contacted' | 'in-progress' | 'converted' | 'closed') | null;
   notes?: string | null;
-  notificationSent?: boolean | null;
+  source?: string | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
- * Quem recebe os avisos de novos contatos por e-mail.
+ * Visitas registradas pelo próprio site, sem cookies.
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "notification-recipients".
+ * via the `definition` "page-views".
  */
-export interface NotificationRecipient {
+export interface PageView {
   id: number;
-  name: string;
-  email: string;
-  active?: boolean | null;
+  path: string;
+  source?: string | null;
+  referrer?: string | null;
+  device?: string | null;
+  visitor: string;
+  landing?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -290,20 +213,12 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'posts';
-        value: number | Post;
-      } | null)
-    | ({
-        relationTo: 'media';
-        value: number | Media;
-      } | null)
-    | ({
         relationTo: 'form-submissions';
         value: number | FormSubmission;
       } | null)
     | ({
-        relationTo: 'notification-recipients';
-        value: number | NotificationRecipient;
+        relationTo: 'page-views';
+        value: number | PageView;
       } | null)
     | ({
         relationTo: 'users';
@@ -353,70 +268,6 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "posts_select".
- */
-export interface PostsSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  excerpt?: T;
-  cover?: T;
-  content?: T;
-  status?: T;
-  seo?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  _objectKey?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
-  sizes?:
-    | T
-    | {
-        card?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        hero?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-      };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "form-submissions_select".
  */
 export interface FormSubmissionsSelect<T extends boolean = true> {
@@ -427,18 +278,21 @@ export interface FormSubmissionsSelect<T extends boolean = true> {
   consent?: T;
   status?: T;
   notes?: T;
-  notificationSent?: T;
+  source?: T;
   updatedAt?: T;
   createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "notification-recipients_select".
+ * via the `definition` "page-views_select".
  */
-export interface NotificationRecipientsSelect<T extends boolean = true> {
-  name?: T;
-  email?: T;
-  active?: T;
+export interface PageViewsSelect<T extends boolean = true> {
+  path?: T;
+  source?: T;
+  referrer?: T;
+  device?: T;
+  visitor?: T;
+  landing?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -518,7 +372,6 @@ export interface SiteSetting {
   contactEmail?: string | null;
   phone?: string | null;
   address?: string | null;
-  logo?: (number | null) | Media;
   social?: {
     instagram?: string | null;
   };
@@ -534,7 +387,6 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   contactEmail?: T;
   phone?: T;
   address?: T;
-  logo?: T;
   social?:
     | T
     | {

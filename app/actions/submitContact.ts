@@ -1,5 +1,7 @@
 'use server'
+import { headers } from 'next/headers'
 import { validateContact, type ContactState } from '@/lib/contact-validation'
+import { clientIp, visitorId } from '@/lib/analytics'
 export async function submitContact(
   _previous: ContactState,
   form: FormData,
@@ -40,7 +42,28 @@ export async function submitContact(
         message:
           'Recebemos um contato recente com este número. Aguarde um minuto antes de enviar novamente.',
       }
-    await payload.create({ collection: 'form-submissions', data: parsed.data })
+    // Attribute the lead to how this visitor arrived today (see app/api/track).
+    const h = await headers()
+    const landing = await payload.find({
+      collection: 'page-views',
+      where: {
+        and: [
+          {
+            visitor: {
+              equals: visitorId(clientIp(h), h.get('user-agent') || ''),
+            },
+          },
+          { landing: { equals: true } },
+        ],
+      },
+      sort: '-createdAt',
+      limit: 1,
+      depth: 0,
+    })
+    await payload.create({
+      collection: 'form-submissions',
+      data: { ...parsed.data, source: landing.docs[0]?.source || 'direto' },
+    })
     return {
       success: true,
       message:
