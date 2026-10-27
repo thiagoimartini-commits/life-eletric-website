@@ -211,3 +211,37 @@
     padding: var(--size-1-5);
   }
 }
+.catalog_home_modal_thumbs {
+  position: absolute;
+  left: var(--size-0-75);
+  right: var(--size-0-75);
+  bottom: var(--size-0-75);
+  display: flex;
+  gap: var(--size-0-5);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.catalog_home_modal_thumbs::-webkit-scrollbar {
+  display: none;
+}
+.catalog_home_modal_thumb {
+  position: relative;
+  flex: none;
+  width: var(--size-3);
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  padding: var(--size-0);
+  cursor: pointer;
+  border: var(--border-hover) solid var(--background-one);
+  border-radius: var(--radius-md);
+}
+.catalog_home_modal_thumb[aria-pressed='true'] {
+  border-color: var(--heading-accent);
+}
+.catalog_home_modal_thumb:focus-visible {
+  outline: var(--border-hover) solid var(--heading-accent);
+  outline-offset: var(--size-0-125);
+}
+.catalog_home_modal_thumb img {
+  object-fit: cover;
+}

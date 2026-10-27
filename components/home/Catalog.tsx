@@ -15,6 +15,7 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 export function Catalog() {
   const [filter, setFilter] = useState('Todos')
   const [selected, setSelected] = useState<Product | null>(null)
+  const [shot, setShot] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
   const rail = useRef<HTMLDivElement>(null)
   const section = useRef<HTMLDivElement>(null)
@@ -144,6 +145,16 @@ export function Catalog() {
       document.body.style.overflow = old
     }
   }, [selected])
+  // Gallery: each new photo fades and settles in.
+  useEffect(() => {
+    const img = dialog.current?.querySelector('[data-shot]')
+    if (!img || still()) return
+    gsap.fromTo(
+      img,
+      { autoAlpha: 0, scale: 1.06 },
+      { autoAlpha: 1, scale: 1, duration: 0.8, ease: EASE.out },
+    )
+  }, [shot])
   // Closing plays the entrance backwards, then unmounts the content.
   const closeModal = () => {
     const el = dialog.current
@@ -211,8 +222,8 @@ export function Catalog() {
                 {String(matches.length).padStart(2, '0')}
               </Heading>
               <Text>
-                {filter === 'Todos' ? 'modelos' : filter.toLowerCase()} INOW no
-                catálogo da revendedora oficial
+                {filter === 'Todos' ? 'modelos' : filter.toLowerCase()} no
+                catálogo da Life Eletric
               </Text>
             </div>
             <div className={s.catalog_home_controls}>
@@ -270,12 +281,15 @@ export function Catalog() {
                 type="button"
                 key={p.id}
                 className={s.catalog_home_card}
-                onClick={() => setSelected(p)}
+                onClick={() => {
+                  setShot(0)
+                  setSelected(p)
+                }}
                 aria-label={`Ver detalhes da ${p.name}`}
               >
                 <div className={s.catalog_home_photo}>
                   <Image
-                    src={`/images/${p.image}.webp`}
+                    src={p.images[0]}
                     alt={`${p.name} — foto original da Life Eletric`}
                     fill
                     sizes="(max-width: 48rem) 80vw, 25vw"
@@ -323,15 +337,41 @@ export function Catalog() {
           <div className={s.catalog_home_modal} data-theme="light">
             <div className={s.catalog_home_modal_photo}>
               <Image
-                src={`/images/${selected.image}.webp`}
-                alt={selected.name}
+                key={selected.images[shot]}
+                src={selected.images[shot]}
+                alt={`${selected.name} — foto ${shot + 1} de ${selected.images.length}`}
                 fill
-                sizes="50vw"
+                sizes="(max-width: 48rem) 100vw, 50vw"
+                data-shot
               />
+              {selected.images.length > 1 && (
+                <div
+                  role="group"
+                  aria-label="Fotos do modelo"
+                  className={s.catalog_home_modal_thumbs}
+                >
+                  {selected.images.map((src, i) => (
+                    <button
+                      type="button"
+                      key={src}
+                      className={s.catalog_home_modal_thumb}
+                      aria-label={`Ver foto ${i + 1}`}
+                      aria-pressed={i === shot}
+                      onClick={() => setShot(i)}
+                    >
+                      <Image src={src} alt="" fill sizes="3rem" />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
             <div className={s.catalog_home_modal_content} data-modal-content>
               <div className={s.catalog_home_modal_top}>
-                <Text size="sm">INOW · {selected.category}</Text>
+                <Text size="sm">
+                  {[selected.brand, selected.category]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </Text>
                 <Button
                   variant="tertiary"
                   size="sm"

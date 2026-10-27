@@ -5,3 +5,6 @@ node_modules/
 *.tsbuildinfo
 .DS_Store
 .vercel
+
+# Fotos originais dos modelos (versões otimizadas em public/images/models)
+public/images/Modelos/

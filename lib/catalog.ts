@@ -1,8 +1,10 @@
 export type Product = {
   id: string
   name: string
+  brand?: string
   category: 'E-bikes' | 'Scooters'
-  image: string
+  /** First photo is the card cover; the rest fill the gallery. */
+  images: string[]
   headline: string
   description: string
   motor: string
@@ -12,12 +14,23 @@ export type Product = {
   available: boolean
   features: string[]
 }
+const photos = (id: string, n: number) =>
+  Array.from({ length: n }, (_, i) => `/images/models/${id}/${i + 1}.webp`)
+// ponytail: scooter specs are the autopropelido category limits (Contran 996)
+// until the team confirms each model's motor, battery and range.
+const scooter = {
+  motor: 'Até 1000 W',
+  range: 'Até 32 km/h',
+  wheels: 'Autopropelido',
+  battery: 'Consulte a equipe',
+}
 export const products: Product[] = [
   {
     id: 'v40-pro',
     name: 'V40 PRO',
     category: 'E-bikes',
-    image: 'v40',
+    brand: 'INOW',
+    images: photos('v40-pro', 7),
     headline: 'Presença em cada caminho.',
     description:
       'Potência, suspensão dupla e conforto para transformar os seus trajetos. A V40 PRO acompanha a cidade e os planos que vão além dela.',
@@ -35,10 +48,32 @@ export const products: Product[] = [
     ],
   },
   {
+    id: 'v15-sport',
+    name: 'V15 SPORT',
+    category: 'E-bikes',
+    images: photos('v15-sport', 3),
+    headline: 'Atitude de moto, leveza de bike.',
+    description:
+      'Visual esportivo com banco longo, pneus 20x4 e suspensão dupla com ajuste. A V15 SPORT leva o seu trajeto da orla ao centro com conforto.',
+    motor: '1000 W',
+    range: '60 km*',
+    wheels: 'Aro 20',
+    battery: 'Consulte a equipe',
+    available: true,
+    features: [
+      'Câmbio Shimano de 7 velocidades',
+      'Freios a disco hidráulicos',
+      'Suspensão dianteira e traseira com ajuste',
+      'Pneus 20x4 e display LCD',
+      'Alarme, trava de roda e chave NFC',
+    ],
+  },
+  {
     id: 'v20-mini',
     name: 'V20 MINI',
     category: 'E-bikes',
-    image: 'v20',
+    brand: 'INOW',
+    images: ['/images/v20.webp'],
     headline: 'Compacta. Livre. Sua.',
     description:
       'Uma nova perspectiva para a rotina. Aro 16, motor de 750 W e suspensão central em uma bike que cabe nos seus planos.',
@@ -59,7 +94,8 @@ export const products: Product[] = [
     id: 'x11',
     name: 'X11',
     category: 'Scooters',
-    image: 'scooter',
+    brand: 'INOW',
+    images: ['/images/scooter.webp'],
     headline: 'A cidade ficou mais perto.',
     description:
       'Banco com encosto, bateria removível e a praticidade de recarregar em uma tomada comum. Consulte a equipe para confirmar a versão disponível.',
@@ -77,10 +113,87 @@ export const products: Product[] = [
     ],
   },
   {
+    id: 'n7',
+    name: 'N7',
+    brand: 'SY',
+    category: 'Scooters',
+    images: photos('n7', 9),
+    headline: 'Esportiva para o dia a dia.',
+    description:
+      'Linhas esportivas, baú traseiro e painel digital em uma scooter pronta para a rotina. Consulte a equipe para potência, bateria e autonomia.',
+    ...scooter,
+    available: true,
+    features: [
+      'Baú traseiro',
+      'Painel digital colorido',
+      'Suspensão dianteira e traseira',
+      'Farol, lanterna e piscas',
+      'Pneus com cravos',
+    ],
+  },
+  {
+    id: 'n77',
+    name: 'N77',
+    brand: 'SY',
+    category: 'Scooters',
+    images: photos('n77', 9),
+    headline: 'Design que chama atenção.',
+    description:
+      'Quadro moderno, banco duplo com encosto e cesta frontal para levar o que precisar. Consulte a equipe para potência, bateria e autonomia.',
+    ...scooter,
+    available: true,
+    features: [
+      'Banco duplo com encosto',
+      'Cesta frontal',
+      'Painel digital',
+      'Suspensão traseira',
+      'Retrovisores e piscas',
+    ],
+  },
+  {
+    id: 'x1',
+    name: 'X1',
+    brand: 'SY',
+    category: 'Scooters',
+    images: photos('x1', 7),
+    headline: 'Prática do começo ao fim.',
+    description:
+      'Compacta, com cesta frontal, porta-objetos e banco para garupa com encosto. Consulte a equipe para potência, bateria e autonomia.',
+    ...scooter,
+    available: true,
+    features: [
+      'Banco duplo com encosto',
+      'Cesta frontal',
+      'Porta-objetos no guidão',
+      'Suspensão traseira',
+      'Farol redondo e retrovisores',
+    ],
+  },
+  {
+    id: 'x18-plus',
+    name: 'X18 PLUS',
+    brand: 'SY',
+    category: 'Scooters',
+    images: photos('x18-plus', 7),
+    headline: 'Estilo de sobra em cada rua.',
+    description:
+      'Pneus largos, banco caramelo e farol com anel de LED azul em uma scooter de visual marcante. Consulte a equipe para potência, bateria e autonomia.',
+    ...scooter,
+    available: true,
+    features: [
+      'Pneus largos',
+      'Baú traseiro',
+      'Farol com anel de LED',
+      'Suspensão traseira',
+      'Banco largo caramelo',
+    ],
+  },
+  {
     id: 'x30',
     name: 'X30',
     category: 'E-bikes',
-    image: 'x30',
+    brand: 'INOW',
+    images: ['/images/x30.webp'],
     headline: 'Pronta para mudar a rotina.',
     description:
       'Tecnologia conectada e conforto para descobrir um jeito diferente de chegar.',
@@ -101,7 +214,8 @@ export const products: Product[] = [
     id: 'v9-max',
     name: 'V9 MAX',
     category: 'E-bikes',
-    image: 'v9',
+    brand: 'INOW',
+    images: ['/images/v9.webp'],
     headline: 'Mais possibilidades pelo caminho.',
     description:
       'Uma combinação de força, segurança e conforto para os seus deslocamentos.',
@@ -122,7 +236,8 @@ export const products: Product[] = [
     id: 'x50-action',
     name: 'X50 ACTION',
     category: 'E-bikes',
-    image: 'x50',
+    brand: 'INOW',
+    images: ['/images/x50.webp'],
     headline: 'Para os planos fora do roteiro.',
     description:
       'Suspensão dupla, pneus largos e banco com suporte para garupa em uma e-bike cheia de atitude.',
@@ -143,7 +258,8 @@ export const products: Product[] = [
     id: 'v35',
     name: 'V35',
     category: 'E-bikes',
-    image: 'v35',
+    brand: 'INOW',
+    images: ['/images/v35.webp'],
     headline: 'O seu caminho pode ir além.',
     description:
       'Duas baterias Samsung para quem coloca a autonomia entre as prioridades.',
