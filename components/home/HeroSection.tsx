@@ -11,7 +11,7 @@ import { useGSAP } from '@/hooks/useGSAP'
 import { EASE, SplitText } from '@/lib/gsap'
 import s from './HeroSection.module.css'
 const news =
-  'Parcele em até 24x · Entregas para todo o Brasil · 1 ano de garantia · Suporte que acompanha você · '
+  'Parcele em até 48x · Entregas para todo o Brasil · 1 ano de garantia · Suporte que acompanha você · '
 export function HeroSection() {
   const ref = useRef<HTMLDivElement>(null)
   useGSAP(

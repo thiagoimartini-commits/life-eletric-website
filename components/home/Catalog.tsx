@@ -402,12 +402,13 @@ export function Catalog() {
               </ul>
               <Text size="sm">
                 {selected.available
-                  ? 'Consulte preços, cores e disponibilidade com a equipe.'
+                  ? 'Consulte preços e disponibilidade com a equipe.'
                   : 'Modelo esgotado no catálogo atual. Fale com a equipe sobre a próxima reposição.'}
               </Text>
+              <Text size="sm">Consulte as cores disponíveis.</Text>
               <Button
                 href={whatsapp(
-                  `Olá! Tenho interesse na ${selected.name}. Gostaria de consultar ${selected.available ? 'preço e disponibilidade' : 'a reposição'}.`,
+                  `Olá! Tenho interesse na ${selected.name}. Gostaria de consultar ${selected.available ? 'preço, cores e disponibilidade' : 'a reposição e as cores'}.`,
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

@@ -103,7 +103,7 @@ export const products: Product[] = [
     range: 'Até 45 km*',
     wheels: 'Aro 10',
     battery: 'Lítio 20 Ah / 60 V',
-    available: true,
+    available: false,
     features: [
       'Bateria removível',
       'Freios a disco hidráulicos',

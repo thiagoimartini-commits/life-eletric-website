@@ -44,7 +44,7 @@ export function Highlights() {
             ],
             [
               'card',
-              'Parcele em até 24x',
+              'Parcele em até 48x',
               'Sujeito às condições da operação. Consulte também o Pix.',
             ],
             [
