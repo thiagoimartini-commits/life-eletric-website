@@ -22,9 +22,10 @@ export function Catalog() {
   const first = useRef(true)
   const count = () =>
     section.current?.querySelector<HTMLElement>('[data-total]') ?? null
-  const matches = products.filter(
-    (p) => filter === 'Todos' || p.category === filter,
-  )
+  // Sold-out models go last (sort is stable, so catalog order holds otherwise).
+  const matches = products
+    .filter((p) => filter === 'Todos' || p.category === filter)
+    .sort((a, b) => Number(b.available) - Number(a.available))
   // Cards: cascade in on first sight; after a filter change, slide in again
   // and count the total to its new value.
   useGSAP(
@@ -298,7 +299,9 @@ export function Catalog() {
                     {p.category === 'E-bikes' ? 'E-bike' : 'Scooter'}
                   </span>
                   {!p.available && (
-                    <span className={s.catalog_home_sold}>Esgotado</span>
+                    <span className={s.catalog_home_sold} data-theme="dark">
+                      Esgotado
+                    </span>
                   )}
                 </div>
                 <div className={s.catalog_home_body}>

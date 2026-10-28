@@ -81,7 +81,7 @@ export const products: Product[] = [
     range: '60 km*',
     wheels: 'Aro 16',
     battery: 'Lítio Samsung',
-    available: true,
+    available: false,
     features: [
       'Câmbio Shimano de 7 velocidades',
       'Suspensão central',

@@ -102,11 +102,22 @@
   letter-spacing: var(--font-spacing-text-sm);
   color: var(--heading-main);
 }
+/* Sold out: black band across the photo foot (dark theme), yellow label,
+   photo in grayscale so the card reads as unavailable at a glance. */
 .catalog_home_sold {
-  left: auto;
-  right: var(--size-0-75);
-  background: var(--heading-main);
-  color: var(--background-one);
+  top: auto;
+  right: var(--size-0);
+  bottom: var(--size-0);
+  left: var(--size-0);
+  padding: var(--size-0-5) var(--size-0-75);
+  border-radius: var(--size-0);
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: var(--weight-semibold);
+  color: var(--heading-accent);
+}
+.catalog_home_photo:has(.catalog_home_sold) img {
+  filter: grayscale(1);
 }
 .catalog_home_body {
   display: flex;
