@@ -18,7 +18,10 @@
   font-weight: var(--weight-semibold);
   line-height: var(--font-height-text-sm);
   letter-spacing: var(--font-spacing-text-sm);
-  color: var(--heading-accent);
+  color: var(--heading-main);
+  text-decoration: underline;
+  text-decoration-color: var(--heading-accent);
+  text-decoration-thickness: var(--border-hover);
 }
 .scroller {
   min-width: var(--size-0);
@@ -69,7 +72,10 @@
   color: var(--heading-main);
 }
 .table__name:hover {
-  color: var(--heading-accent);
+  color: var(--heading-main);
+  text-decoration: underline;
+  text-decoration-color: var(--heading-accent);
+  text-decoration-thickness: var(--border-hover);
 }
 .table__meta,
 .table__date {

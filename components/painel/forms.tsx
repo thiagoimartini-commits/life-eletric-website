@@ -2,7 +2,7 @@
 import { useActionState, type ReactNode } from 'react'
 import { useFormStatus } from 'react-dom'
 import { Button } from '@/components/ui/Button'
-import type { ActionState } from '@/app/_painel/(painel)/painel/actions'
+import type { ActionState } from '@/app/(painel)/painel/actions'
 import s from './forms.module.css'
 export function SubmitButton({
   children,

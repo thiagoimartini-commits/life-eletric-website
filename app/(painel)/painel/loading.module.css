@@ -8,7 +8,7 @@
 .skeleton__panel {
   display: block;
   border-radius: var(--radius-xl);
-  background: var(--background-two);
+  background: var(--background-one);
 }
 .skeleton__title {
   inline-size: var(--size-16);

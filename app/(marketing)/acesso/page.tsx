@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 export default function Acesso() {
   return (
     <main id="conteudo">
-      <Section theme="dark" spacing="xs" className={s.login_acesso_wrap}>
+      <Section theme="light" spacing="xs" className={s.login_acesso_wrap}>
         <Container size="full">
           <div className={s.login_acesso_layout}>
-            <div className={s.login_acesso_visual}>
+            <div className={s.login_acesso_visual} data-theme="dark">
               <Image
                 src="/images/hero.jpg"
                 alt=""

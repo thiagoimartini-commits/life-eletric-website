@@ -6,7 +6,7 @@
   gap: var(--size-2);
   block-size: 100svh;
   padding: var(--size-1-5) var(--size-1);
-  background: var(--background-two);
+  background: var(--background-one);
   overflow-y: auto;
 }
 .sidebar svg {

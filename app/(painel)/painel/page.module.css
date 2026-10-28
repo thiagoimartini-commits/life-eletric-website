@@ -61,8 +61,10 @@
   font-weight: var(--weight-semibold);
   line-height: var(--font-height-text-sm);
   letter-spacing: var(--font-spacing-text-sm);
-  color: var(--heading-accent);
+  color: var(--heading-main);
   text-decoration: underline;
+  text-decoration-color: var(--heading-accent);
+  text-decoration-thickness: var(--border-hover);
 }
 .feed {
   display: flex;
@@ -98,7 +100,10 @@
   color: var(--heading-main);
 }
 .feed__name:hover {
-  color: var(--heading-accent);
+  color: var(--heading-main);
+  text-decoration: underline;
+  text-decoration-color: var(--heading-accent);
+  text-decoration-thickness: var(--border-hover);
 }
 .feed__text {
   overflow: hidden;

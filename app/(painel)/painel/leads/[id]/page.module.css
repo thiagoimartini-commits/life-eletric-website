@@ -64,8 +64,10 @@
   white-space: pre-wrap;
 }
 .info__row a {
-  color: var(--heading-accent);
+  color: var(--heading-main);
   text-decoration: underline;
+  text-decoration-color: var(--heading-accent);
+  text-decoration-thickness: var(--border-hover);
 }
 .history {
   display: flex;
@@ -86,7 +88,10 @@
   font-weight: var(--weight-semibold);
   line-height: var(--font-height-text-sm);
   letter-spacing: var(--font-spacing-text-sm);
-  color: var(--heading-accent);
+  color: var(--heading-main);
+  text-decoration: underline;
+  text-decoration-color: var(--heading-accent);
+  text-decoration-thickness: var(--border-hover);
 }
 .history__text {
   overflow: hidden;

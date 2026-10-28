@@ -52,7 +52,10 @@ export function Sidebar({
   const active = (href: string) =>
     href === '/painel' ? path === href : path.startsWith(href)
   return (
-    <aside className={s.sidebar} data-open={open || undefined}>
+    <aside
+      className={s.sidebar}
+      data-theme="dark"
+      data-open={open || undefined}>
       <div className={s.sidebar__top}>
         <a
           href="/painel"

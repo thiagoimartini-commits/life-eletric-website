@@ -7,6 +7,7 @@
     "dev": "next dev --hostname 0.0.0.0",
     "build": "npm run migrate && next build",
     "migrate": "sh scripts/migrate.sh",
+    "user": "sh -c 'set -a; [ -f .env.local ] && . ./.env.local; set +a; DATABASE_URL=${DATABASE_URL_UNPOOLED:-$DATABASE_URL} payload run scripts/user.ts'",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "generate:types": "payload generate:types",

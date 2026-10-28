@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: var(--size-16) minmax(0, 1fr);
   min-block-size: 100svh;
-  background: var(--background-one);
+  background: var(--background-two);
   overflow-x: clip;
 }
 .shell__main {

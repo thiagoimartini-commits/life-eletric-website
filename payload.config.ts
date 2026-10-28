@@ -5,18 +5,14 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 import { Users, FormSubmissions, PageViews } from './payload/collections/index'
 import { SiteSettings } from './payload/globals/SiteSettings'
 const dirname = path.dirname(fileURLToPath(import.meta.url))
-// The admin panel is switched off (see app/_painel/README.md). Payload only
-// runs server-side: the contact form saves leads through its Local API.
 export default buildConfig({
   admin: {
     user: 'users',
-    // Admin UI is archived under app/_painel (not routed); keep the importMap
-    // there so `payload generate:importmap` still updates the right file.
     importMap: {
       baseDir: dirname,
       importMapFile: path.resolve(
         dirname,
-        'app/_painel/(payload)/admin/importMap.js',
+        'app/(payload)/admin/importMap.js',
       ),
     },
     meta: { titleSuffix: ' — Life Eletric' },
